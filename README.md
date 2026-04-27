@@ -2,7 +2,7 @@
 
 > A focus and task management app for ADHD brains. Breaks overwhelming tasks into manageable micro-steps using Claude AI.
 
-🚧 **Currently in development — Phase 1: Foundation**
+🚧 **Currently in development - Phase 1: Foundation**
 
 <!-- TODO: Add live demo link once deployed -->
 <!-- TODO: Add demo video / GIF -->
@@ -11,7 +11,7 @@
 
 ## The Problem
 
-Task initiation paralysis is one of the hardest parts of living with ADHD. Knowing _what_ to do isn't the problem — getting _started_ is. FlowState addresses this by:
+Task initiation paralysis is one of the hardest parts of living with ADHD. Knowing _what_ to do isn't the problem - getting _started_ is. FlowState addresses this by:
 
 - Breaking overwhelming tasks into small, concrete micro-steps using AI
 - Recommending a single "do this right now" action based on energy and time
@@ -40,7 +40,7 @@ Task initiation paralysis is one of the hardest parts of living with ADHD. Knowi
 
 <!-- TODO: Embed docs/diagrams/01-architecture.png here -->
 
-The application uses a **decoupled architecture** — frontend and backend are deployed as independent services. See [ADR-0002](docs/adr/0002-decoupled-architecture.md) for the rationale.
+The application uses a **decoupled architecture** : frontend and backend are deployed as independent services. See [ADR-0002](docs/adr/0002-decoupled-architecture.md) for the rationale.
 
 **Sign-in flow:** see [docs/diagrams/02-flow-signin.png](docs/diagrams/02-flow-signin.png)
 
@@ -64,10 +64,10 @@ All major decisions are documented as Architecture Decision Records (ADRs) in [`
 
 ## Roadmap
 
-- [ ] **Phase 1 — Foundation:** Google OAuth, Task CRUD via GraphQL, basic dashboard
-- [ ] **Phase 2 — Core AI:** Task decomposition with Claude, "do this now" recommendations
-- [ ] **Phase 3 — ADHD Features:** Focus timer with hyperfocus alerts, "I'm overwhelmed" mode, distraction log
-- [ ] **Phase 4 — Polish:** Dopamine animations, streaks, full CI/CD with branch protection, E2E tests, demo video
+- [ ] **Phase 1 - Foundation:** Google OAuth, Task CRUD via GraphQL, basic dashboard
+- [ ] **Phase 2 - Core AI:** Task decomposition with Claude, "do this now" recommendations
+- [ ] **Phase 3 - ADHD Features:** Focus timer with hyperfocus alerts, "I'm overwhelmed" mode, distraction log
+- [ ] **Phase 4 - Polish:** Dopamine animations, streaks, full CI/CD with branch protection, E2E tests, demo video
 
 ---
 
