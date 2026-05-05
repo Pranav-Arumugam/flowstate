@@ -1,26 +1,30 @@
 {
   "name": "flowstate",
   "version": "1.0.0",
-  "description": "> A focus and task management app for ADHD brains. Breaks overwhelming tasks into manageable micro-steps using Claude AI.",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "description": "A focus and task management app for ADHD brains. Breaks overwhelming tasks into manageable micro-steps using Claude AI.",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api",
+    "build:api": "npm run build --workspace=apps/api",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "prisma:generate": "prisma generate",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Pranav-Arumugam/flowstate.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "bugs": {
     "url": "https://github.com/Pranav-Arumugam/flowstate/issues"
   },
   "homepage": "https://github.com/Pranav-Arumugam/flowstate#readme",
+  "author": "Pranav Arumugam",
+  "license": "ISC",
   "devDependencies": {
     "@types/node": "^25.6.0",
     "@types/pg": "^8.20.0",

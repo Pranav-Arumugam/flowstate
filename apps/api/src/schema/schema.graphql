@@ -1,0 +1,19 @@
+# FlowState GraphQL Schema — Phase 1
+#
+# YOUR JOB: Translate the SDL we designed in docs/schema/graphql.md into this file.
+# Reference: docs/schema/graphql.md in the repo root.
+#
+# What goes here:
+#   - scalar DateTime declaration
+#   - type User
+#   - type Task
+#   - input CreateTaskInput
+#   - input UpdateTaskInput
+#   - type Query (with currentUser, tasks, task)
+#   - type Mutation (with createTask, updateTask, deleteTask)
+#
+# Replace this comment block with the actual schema.
+
+type Query {
+  _placeholder: String
+}
