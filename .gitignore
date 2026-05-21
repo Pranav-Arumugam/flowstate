@@ -10,6 +10,7 @@ coverage/
 # Next.js
 .next/
 out/
+next-env.d.ts
 build/
 dist/
 
@@ -45,3 +46,4 @@ Thumbs.db
 # IMPORTANT: dev journal is private — not for recruiters
 docs/journal/
 /generated/prisma
+

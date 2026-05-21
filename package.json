@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "dev:api": "npm run dev --workspace=apps/api",
+    "dev:web": "npm run dev --workspace=apps/web",
     "build:api": "npm run build --workspace=apps/api",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",

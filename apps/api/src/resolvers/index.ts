@@ -1,7 +1,7 @@
 import { DateTimeResolver } from "graphql-scalars"
 import type { Context } from "../context/index.js"
 import { GraphQLError } from "graphql"
-import type { User } from "../../../../generated/prisma/models.js"
+import type { User } from "@prisma/client"
 // Top-Level query
 
 type CreateTaskInput = {
@@ -14,16 +14,6 @@ type UpdateTaskInput = {
   description: string
   completed: boolean
 }
-
-// currentUser: async (_parent: unknown, args: unknown, context: Context) => {
-//   if (!context.user) {
-//     throw new GraphQLError("Not authenticated", {
-//       extensions: {
-//         code: "UNAUTHENTICATED",
-//       },
-//     })
-//   }
-// }
 
 export const resolvers = {
   DateTime: DateTimeResolver,
