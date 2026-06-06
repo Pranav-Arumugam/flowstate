@@ -202,6 +202,24 @@ Prisma schema design.
 
 - what are Indexes in database and why does it matter.
 
+- navigated a multi-layer compatibility issue between Prisma 7's new ESM-first generator and Next.js 16's Turbopack, resolving it through serverExternalPackages configuration
+
+### Corrections I had to make
+
+### What I want to revisit
+
+### Senior-dev habits noticed
+
+### For next session
+
+## Session 4 — 2026-05-01 — [Adding Session Provider]
+
+### What I worked on
+
+### What clicked
+
+### What I struggled with
+
 ### Corrections I had to make
 
 ### What I want to revisit
