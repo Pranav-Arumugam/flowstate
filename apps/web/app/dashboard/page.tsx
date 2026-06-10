@@ -1,6 +1,5 @@
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
-import ApiTest from "./api-test"
 
 export default async function DashboardPage() {
   const session = await auth()
@@ -18,7 +17,6 @@ export default async function DashboardPage() {
       <p className='text-sm text-gray-500'>
         This is where your tasks will live.
       </p>
-      <ApiTest />
     </main>
   )
 }

@@ -1,4 +1,8 @@
+import express from "express"
+import cors from "cors"
+import cookieParser from "cookie-parser"
 import { ApolloServer } from "@apollo/server"
+import { expressMiddleware } from "@as-integrations/express5"
 import { startStandaloneServer } from "@apollo/server/standalone"
 import { typeDefs } from "./schema/index.js"
 import { resolvers } from "./resolvers/index.js"
@@ -11,15 +15,34 @@ import { createContext } from "./context/index.js"
 // For now, the context function returns a stub user for local development.
 // ---
 
+const app = express()
+
+const PORT = process.env.PORT || 4000
+
+const corsOptions = {
+  origin: ["http://localhost:3000"],
+  credentials: true,
+}
+app.use(cors(corsOptions))
+
+app.use(cookieParser())
+
+app.use(express.json())
+
 const server = new ApolloServer({
   typeDefs,
   resolvers,
 })
 
-const { url } = await startStandaloneServer(server, {
-  context: createContext,
-  listen: { port: 4000 },
-})
+await server.start()
 
-console.log(`🚀 FlowState API ready at: ${url}`)
-console.log(`📊 Open Apollo Sandbox in your browser to send queries.`)
+app.use(
+  "/",
+  expressMiddleware(server, {
+    context: createContext,
+  }),
+)
+
+app.listen(PORT, () => {
+  console.log(` FlowState API ready at: http://localhost:${PORT}/`)
+})

@@ -1,7 +1,8 @@
 import { prisma } from "../lib/prisma.js"
 import type { StandaloneServerContextFunctionArgument } from "@apollo/server/standalone"
+import type { ExpressContextFunctionArgument } from "@as-integrations/express5"
 
-// Singleton Prisma client — created once, reused across requests.
+// Singleton Prisma client  created once, reused across requests.
 // Multiple PrismaClient instances would exhaust the database connection pool.
 
 export type Context = {
@@ -9,34 +10,33 @@ export type Context = {
   user: { id: string; email: string; name: string | null } | null
 }
 
-export async function createContext(
-  _args: StandaloneServerContextFunctionArgument,
-): Promise<Context> {
-  // STUB USER for local development.
-  // Replace this entire block when NextAuth is added.
-  const STUB_USER_EMAIL = "dev@flowstate.local"
+export async function createContext({
+  req,
+}: ExpressContextFunctionArgument): Promise<Context> {
+  // Extracting the session token cookie set by NextAuth.
+  const sessionToken = req.cookies["authjs.session-token"]
 
-  let user = await prisma.user.findUnique({
-    where: { email: STUB_USER_EMAIL },
+  if (!sessionToken) {
+    return { prisma, user: null }
+  }
+
+  // Looking up the session in the database, including the associated user.
+  const session = await prisma.session.findUnique({
+    where: { sessionToken },
+    include: { user: true },
   })
 
-  // Auto-create the stub user if missing (only for local dev convenience)
-  if (!user) {
-    user = await prisma.user.create({
-      data: {
-        email: STUB_USER_EMAIL,
-        name: "Dev User",
-      },
-    })
-    console.log(`✨ Created stub dev user: ${user.email}`)
+  // if no session is found, or if the session has expired, return null user in context.
+  if (!session || session.expires < new Date()) {
+    return { prisma, user: null }
   }
 
   return {
     prisma,
     user: {
-      id: user.id,
-      email: user.email,
-      name: user.name,
+      id: session.user.id,
+      email: session.user.email,
+      name: session.user.name,
     },
   }
 }
