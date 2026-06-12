@@ -11,6 +11,9 @@ jobs:
     name: Typecheck
     runs-on: ubuntu-latest
 
+    env:
+      DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
+
     steps: #step 1 checkout code
       - name: Checkout Code
         uses: actions/checkout@v4
