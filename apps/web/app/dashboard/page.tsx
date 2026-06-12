@@ -1,5 +1,7 @@
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
+import TaskList from "./task-list"
+import SignOutButton from "./sign-out-button"
 
 export default async function DashboardPage() {
   const session = await auth()
@@ -9,14 +11,15 @@ export default async function DashboardPage() {
   }
 
   return (
-    <main className='flex min-h-screen flex-col items-center justify-center gap-4 p-8'>
-      <h1 className='text-3xl font-bold'>FlowState Dashboard</h1>
-      <p className='text-gray-600'>
-        Welcome back, {session.user?.name ?? "friend"}
-      </p>
-      <p className='text-sm text-gray-500'>
-        This is where your tasks will live.
-      </p>
+    <main className='min-h-screen p-8 max-w-2xl mx-auto'>
+      <header className='flex justify-between items-center mb-8'>
+        <h1 className='text-3xl font-bold'>FlowState</h1>
+        <div className='flex items-center gap-4'>
+          <p className='text-sm text-gray-600'>{session.user?.name}</p>
+          <SignOutButton />
+        </div>
+      </header>
+      <TaskList />
     </main>
   )
 }

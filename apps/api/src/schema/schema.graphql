@@ -18,12 +18,12 @@ type Task {
   createdAt: DateTime!
 }
 
-input createTaskInput {
+input CreateTaskInput {
   title: String!
   description: String
 }
 
-input updateTaskInput {
+input UpdateTaskInput {
   title: String
   description: String
   completed: Boolean
@@ -38,7 +38,7 @@ type Query {
 
 # Mutations
 type Mutation {
-  createTask(input: createTaskInput!): Task!
-  updateTask(id: ID!, input: updateTaskInput!): Task!
+  createTask(input: CreateTaskInput!): Task!
+  updateTask(id: ID!, input: UpdateTaskInput!): Task!
   deleteTask(id: ID!): Task!
 }
