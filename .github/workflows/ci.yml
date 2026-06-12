@@ -1,0 +1,44 @@
+name: flowState CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  typecheck: #typechecking is the only job for now and will add more in upcoming phases.
+    name: Typecheck
+    runs-on: ubuntu-latest
+
+    env:
+      DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
+
+    steps: #step 1 checkout code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+        #step 2 setting up the node environment
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node_version: "20"
+          cache: "npm"
+
+        #step 3 Install the dependencies and with more strict install
+      - name: Install dependencies
+        run: npm ci
+
+        # step 4 Generate the Prisma client
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+        # step 5 Typechecking the Graphql server
+      - name: Typecheck API
+        run: npx tsc --noEmit
+        working-directory: apps/api
+
+        # step 6 Typechecking the Next.js server
+      - name: Typecheck Web
+        run: npx tsc --noEmit
+        working-directory: apps/web
