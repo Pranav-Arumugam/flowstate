@@ -14,7 +14,10 @@ export async function createContext({
   req,
 }: ExpressContextFunctionArgument): Promise<Context> {
   // Extracting the session token cookie set by NextAuth.
-  const sessionToken = req.cookies["authjs.session-token"]
+
+  const sessionToken =
+    req.cookies["__Secure-authjs.session-token"] ??
+    req.cookies["authjs.session-token"]
 
   if (!sessionToken) {
     return { prisma, user: null }
