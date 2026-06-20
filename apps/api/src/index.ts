@@ -20,7 +20,7 @@ const app = express()
 const PORT = process.env.PORT || 4000
 
 const corsOptions = {
-  origin: ["http://localhost:3000", "https://flowstate-web-liard.vercel.app"],
+  origin: ["http://localhost:3000", "https://flowstate.pranavarumugam.dev"],
   credentials: true,
 }
 app.use(cors(corsOptions))
