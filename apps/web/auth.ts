@@ -25,6 +25,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         path: "/",
         secure: process.env.NODE_ENV === "production",
+        domain:
+          process.env.NODE_ENV === "production"
+            ? ".flowstate.pranavarumugam.dev"
+            : undefined,
       },
     },
     pkceCodeVerifier: {
