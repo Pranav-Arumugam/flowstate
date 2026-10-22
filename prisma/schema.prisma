@@ -67,10 +67,15 @@ model Task {
   description String?
   completed   Boolean  @default(false)
   createdAt   DateTime @default(now())
+  position   Int      @default(0) // New field to store the position of the task
 
   // Relations
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  parentId String? // Optional field to reference the parent task
+  parent  Task? @relation("Subtasks",fields:[parentId], references:[id] , onDelete: Cascade)
+  children Task[] @relation("Subtasks") // Relation to represent subtasks
 
   @@index([userId]) // Add an index on userId for faster queries
 }

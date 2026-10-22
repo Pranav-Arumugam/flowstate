@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: flowstate
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: flowstate_dev
+    volumes:
+      - flowstate_pgdata:/var/lib/postgresql/data
+
+volumes:
+  flowstate_pgdata:

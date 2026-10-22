@@ -29,6 +29,13 @@ app.use(cookieParser())
 
 app.use(express.json())
 
+if (!process.env.ANTHROPIC_API_KEY) {
+  console.error(
+    "Missing ANTHROPIC_API_KEY environment variable. Please set it before starting the server.",
+  )
+  process.exit(1)
+}
+
 const server = new ApolloServer({
   typeDefs,
   resolvers,

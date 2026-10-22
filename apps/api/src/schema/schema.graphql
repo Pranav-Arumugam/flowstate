@@ -15,7 +15,16 @@ type Task {
   title: String!
   description: String
   completed: Boolean!
+  position: Int!
   createdAt: DateTime!
+  updatedAt: DateTime!
+  parentId: ID
+  parent: Task
+  children: [Task!]!
+}
+
+type SubtaskSuggestion {
+  title: String!
 }
 
 input CreateTaskInput {
@@ -41,4 +50,6 @@ type Mutation {
   createTask(input: CreateTaskInput!): Task!
   updateTask(id: ID!, input: UpdateTaskInput!): Task!
   deleteTask(id: ID!): Task!
+  createSubtask(parentId: ID!, titles: [String!]!): [Task!]!
+  breakDownTask(taskId: ID!): [SubtaskSuggestion!]!
 }
