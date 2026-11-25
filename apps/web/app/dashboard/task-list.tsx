@@ -2,16 +2,16 @@
 
 import { useState } from "react"
 import { useQuery, useMutation } from "@apollo/client/react"
-import {
-  GET_TASKS,
-  CREATE_TASK,
-  UPDATE_TASK,
-  DELETE_TASK,
-  BREAK_DOWN_TASK,
-} from "@/lib/queries"
+import { GET_TASKS, CREATE_TASK, UPDATE_TASK, DELETE_TASK } from "@/lib/queries"
+import ReviewPanel from "./review-panel"
 
 export default function TaskList() {
   const [newTaskTitle, setNewTaskTitle] = useState("")
+
+  const [breakdownFor, setBreakdownFor] = useState<{
+    id: string
+    title: string
+  } | null>(null)
 
   const { data, loading, error } = useQuery(GET_TASKS)
 
@@ -24,9 +24,6 @@ export default function TaskList() {
   const [deleteTask] = useMutation(DELETE_TASK, {
     refetchQueries: [GET_TASKS],
   })
-
-  const [breakDownTask, { loading: breakingDown }] =
-    useMutation(BREAK_DOWN_TASK)
 
   const handleCreate = async (e: React.SubmitEvent) => {
     e.preventDefault()
@@ -51,15 +48,6 @@ export default function TaskList() {
 
   const handleDelete = async (id: string) => {
     await deleteTask({ variables: { id } })
-  }
-
-  const handleBreakdown = async (taskId: string) => {
-    try {
-      const res = await breakDownTask({ variables: { taskId } })
-      console.log("Break down result:", res.data?.breakDownTask)
-    } catch (err) {
-      console.error("Error breakdown failed:", err)
-    }
   }
 
   if (loading) return <p className='text-gray-500'>Loading...</p>
@@ -108,11 +96,12 @@ export default function TaskList() {
                 </span>
                 {/* break down button */}
                 <button
-                  onClick={() => handleBreakdown(task.id)}
-                  disabled={breakingDown}
+                  onClick={() =>
+                    setBreakdownFor({ id: task.id, title: task.title })
+                  }
                   className='text-blue-500 hover:text-blue-400 disabled:opacity-50'
                 >
-                  {breakingDown ? "..." : "Break down"}
+                  Break down
                 </button>
                 <button
                   onClick={() => handleDelete(task.id)}
@@ -145,6 +134,16 @@ export default function TaskList() {
             </li>
           ))}
         </ul>
+      )}
+
+      {/* review panel modal */}
+
+      {breakdownFor && (
+        <ReviewPanel
+          taskId={breakdownFor.id}
+          taskTitle={breakdownFor.title}
+          onClose={() => setBreakdownFor(null)}
+        />
       )}
     </div>
   )
