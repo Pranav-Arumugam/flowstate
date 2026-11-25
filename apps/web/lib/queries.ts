@@ -1,11 +1,18 @@
 import { gql, TypedDocumentNode } from "@apollo/client"
 
+type SubTask = {
+  id: string
+  title: string
+  completed: boolean
+}
+
 type Task = {
   id: string
   title: string
   description: string | null
   completed: boolean
   createdAt: string
+  children: SubTask[]
 }
 
 type GetTasksData = {
@@ -23,6 +30,11 @@ export const GET_TASKS: TypedDocumentNode<GetTasksData, GetTasksVariables> =
         description
         completed
         createdAt
+        children {
+          id
+          title
+          completed
+        }
       }
     }
   `
@@ -54,6 +66,29 @@ export const CREATE_TASK: TypedDocumentNode<
     }
   }
 `
+// =============== Create subtasks ===============
+
+type CreateSubTaskInput = {
+  createSubTask: SubTask[]
+}
+
+type CreateSubTaskVariables = {
+  parentId: string
+  titles: string[]
+}
+
+export const CREATE_SUBTASKS: TypedDocumentNode<
+  CreateSubTaskInput,
+  CreateSubTaskVariables
+> = gql`
+  mutation CreateSubTasks($parentId: ID!, $titles: [String!]!) {
+    createSubTasks(parentId: $parentId, titles: $titles) {
+      id
+      title
+      completed
+    }
+  }
+`
 
 // ================ Update tasks ================
 
@@ -79,6 +114,27 @@ export const UPDATE_TASK: TypedDocumentNode<
       id
       title
       completed
+    }
+  }
+`
+
+// =============== Break down task (AI suggestions) ===============
+
+type BreakDownTaskInput = {
+  breakDownTask: { title: string }[]
+}
+
+type BreakDownTaskVariables = {
+  taskId: string
+}
+
+export const BREAK_DOWN_TASK: TypedDocumentNode<
+  BreakDownTaskInput,
+  BreakDownTaskVariables
+> = gql`
+  mutation BreakDownTask($taskId: ID!) {
+    breakDownTask(taskId: $taskId) {
+      title
     }
   }
 `

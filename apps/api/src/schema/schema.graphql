@@ -50,6 +50,6 @@ type Mutation {
   createTask(input: CreateTaskInput!): Task!
   updateTask(id: ID!, input: UpdateTaskInput!): Task!
   deleteTask(id: ID!): Task!
-  createSubtask(parentId: ID!, titles: [String!]!): [Task!]!
+  createSubtasks(parentId: ID!, titles: [String!]!): [Task!]!
   breakDownTask(taskId: ID!): [SubtaskSuggestion!]!
 }
