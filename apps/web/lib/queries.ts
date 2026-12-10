@@ -69,7 +69,7 @@ export const CREATE_TASK: TypedDocumentNode<
 // =============== Create subtasks ===============
 
 type CreateSubTaskInput = {
-  createSubTask: SubTask[]
+  createSubTasks: SubTask[]
 }
 
 type CreateSubTaskVariables = {

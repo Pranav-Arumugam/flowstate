@@ -154,7 +154,7 @@ export const resolvers = {
 
       return deletedTask
     },
-    createSubtask: async (
+    createSubTasks: async (
       _parent: unknown,
       { parentId, titles }: { parentId: string; titles: string[] },
       context: Context,
