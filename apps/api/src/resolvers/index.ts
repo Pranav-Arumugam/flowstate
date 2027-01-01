@@ -2,6 +2,7 @@ import { DateTimeResolver } from "graphql-scalars"
 import type { Context } from "../context/index.js"
 import { GraphQLError } from "graphql"
 import type { User } from "@prisma/client"
+import { getTaskBreakdown } from "../lib/taskBreakdown.js"
 // Top-Level query
 
 type CreateTaskInput = {
@@ -13,6 +14,17 @@ type UpdateTaskInput = {
   title: string
   description: string
   completed: boolean
+}
+
+type Task = {
+  id: string
+  title: string
+  description: string | null
+  completed: boolean
+  position: number
+  createdAt: Date
+  updatedAt: Date
+  parentId: string | null
 }
 
 export const resolvers = {
@@ -42,7 +54,7 @@ export const resolvers = {
         })
       }
       const tasks = await context.prisma.task.findMany({
-        where: { userId: context.user.id },
+        where: { userId: context.user.id, parentId: null }, // Fetch only top-level tasks (no parent)
       })
 
       return tasks
@@ -142,6 +154,76 @@ export const resolvers = {
 
       return deletedTask
     },
+    createSubTasks: async (
+      _parent: unknown,
+      { parentId, titles }: { parentId: string; titles: string[] },
+      context: Context,
+    ) => {
+      if (!context.user) {
+        throw new GraphQLError("Not authenticated", {
+          extensions: {
+            code: "UNAUTHENTICATED",
+          },
+        })
+      }
+
+      // Ownership check for the parent task.
+
+      const parentTask = await context.prisma.task.findFirst({
+        where: { id: parentId, userId: context.user.id },
+      })
+
+      if (!parentTask) {
+        throw new GraphQLError("Task not found", {
+          extensions: { code: "NOT_FOUND" },
+        })
+      }
+
+      const subtasksCount = await context.prisma.task.count({
+        where: { parentId: parentTask.id },
+      }) /// returns the existing number of subtasks for the parent task
+
+      const subtasks = await context.prisma.$transaction(
+        titles.map((title, i) =>
+          context.prisma.task.create({
+            data: {
+              title,
+              userId: context.user!.id,
+              parentId: parentTask.id,
+              position: subtasksCount + i, // Set the position based on the current count of subtasks
+            },
+          }),
+        ),
+      )
+
+      return subtasks
+    },
+    breakDownTask: async (
+      _parent: unknown,
+      { taskId }: { taskId: string },
+      context: Context,
+    ) => {
+      if (!context.user) {
+        throw new GraphQLError("Not authenticated", {
+          extensions: {
+            code: "UNAUTHENTICATED",
+          },
+        })
+      }
+
+      const task = await context.prisma.task.findFirst({
+        where: { id: taskId, userId: context.user.id },
+      })
+
+      if (!task)
+        throw new GraphQLError("Task not found", {
+          extensions: { code: "NOT_FOUND" },
+        })
+
+      const breakdown = await getTaskBreakdown(task.title)
+
+      return breakdown
+    },
   },
 
   // Field-level resolver for User.tasks
@@ -160,6 +242,41 @@ export const resolvers = {
       })
 
       return tasks
+    },
+  },
+
+  Task: {
+    children: async (task: Task, _args: unknown, context: Context) => {
+      if (!context.user) {
+        throw new GraphQLError("Not authenticated", {
+          extensions: {
+            code: "UNAUTHENTICATED",
+          },
+        })
+      }
+
+      const subtasks = await context.prisma.task.findMany({
+        where: { parentId: task.id },
+        orderBy: { position: "asc" }, // Order subtasks by their position
+      })
+
+      return subtasks
+    },
+
+    parent: async (task: Task, _args: unknown, context: Context) => {
+      if (!context.user) {
+        throw new GraphQLError("Not authenticated", {
+          extensions: {
+            code: "UNAUTHENTICATED",
+          },
+        })
+      }
+
+      const parentTask = await context.prisma.task.findUnique({
+        where: { id: task.parentId || undefined },
+      })
+
+      return parentTask
     },
   },
 }

@@ -3,9 +3,15 @@
 import { useState } from "react"
 import { useQuery, useMutation } from "@apollo/client/react"
 import { GET_TASKS, CREATE_TASK, UPDATE_TASK, DELETE_TASK } from "@/lib/queries"
+import ReviewPanel from "./review-panel"
 
 export default function TaskList() {
   const [newTaskTitle, setNewTaskTitle] = useState("")
+
+  const [breakdownFor, setBreakdownFor] = useState<{
+    id: string
+    title: string
+  } | null>(null)
 
   const { data, loading, error } = useQuery(GET_TASKS)
 
@@ -74,32 +80,70 @@ export default function TaskList() {
       ) : (
         <ul className='space-y-2'>
           {tasks.map((task) => (
-            <li
-              key={task.id}
-              className='flex items-center gap-3 p-3 border rounded-lg'
-            >
-              <input
-                type='checkbox'
-                checked={task.completed}
-                onChange={() => handleToggle(task.id, task.completed)}
-                className='w-5 h-5'
-              />
-              <span
-                className={`flex-1 ${
-                  task.completed ? "line-through text-gray-400" : ""
-                }`}
-              >
-                {task.title}
-              </span>
-              <button
-                onClick={() => handleDelete(task.id)}
-                className='text-red-500 hover:text-red-700'
-              >
-                Delete
-              </button>
+            <li key={task.id} className='border rounded-lg p-3'>
+              {/* task row */}
+              <div className='flex items-center gap-3'>
+                <input
+                  type='checkbox'
+                  checked={task.completed}
+                  onChange={() => handleToggle(task.id, task.completed)}
+                  className='w-5 h-5'
+                />
+                <span
+                  className={`flex-1 ${task.completed ? "line-through text-gray-400" : ""}`}
+                >
+                  {task.title}
+                </span>
+                {/* break down button */}
+                <button
+                  onClick={() =>
+                    setBreakdownFor({ id: task.id, title: task.title })
+                  }
+                  className='text-blue-500 hover:text-blue-400 disabled:opacity-50'
+                >
+                  Break down
+                </button>
+                <button
+                  onClick={() => handleDelete(task.id)}
+                  className='text-red-500 hover:text-red-700'
+                >
+                  Delete
+                </button>
+              </div>
+
+              {/*  new: children (subtasks), indented under the parent */}
+              {task.children.length > 0 && (
+                <ul className='mt-2 ml-8 space-y-1 border-l pl-4'>
+                  {task.children.map((child) => (
+                    <li key={child.id} className='flex items-center gap-2'>
+                      <input
+                        type='checkbox'
+                        checked={child.completed}
+                        onChange={() => handleToggle(child.id, child.completed)}
+                        className='w-4 h-4'
+                      />
+                      <span
+                        className={`text-sm ${child.completed ? "line-through text-gray-500" : "text-gray-300"}`}
+                      >
+                        {child.title}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
+      )}
+
+      {/* review panel modal */}
+
+      {breakdownFor && (
+        <ReviewPanel
+          taskId={breakdownFor.id}
+          taskTitle={breakdownFor.title}
+          onClose={() => setBreakdownFor(null)}
+        />
       )}
     </div>
   )
